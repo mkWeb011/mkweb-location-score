@@ -111,7 +111,7 @@ final class PropertiesController implements HasHooks {
 
 		// Drafts are "not found" for visitors: don't reveal that the ID exists.
 		if ( null === $property || ( ! $property->is_published() && ! current_user_can( 'read_post', $id ) ) ) {
-			return new WP_Error( 'nestscore_not_found', __( 'Property not found.', 'nestscore' ), array( 'status' => 404 ) );
+			return new WP_Error( 'nestscore_not_found', __( 'Property not found.', 'mkweb-location-score' ), array( 'status' => 404 ) );
 		}
 
 		return new WP_REST_Response( $this->transformer->to_array( $property, $this->profile_param( $request ) ), 200 );

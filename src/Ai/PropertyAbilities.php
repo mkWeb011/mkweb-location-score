@@ -44,8 +44,8 @@ final class PropertyAbilities implements HasHooks {
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
-				'label'       => __( 'Real estate', 'nestscore' ),
-				'description' => __( 'Search and read property listings.', 'nestscore' ),
+				'label'       => __( 'Real estate', 'mkweb-location-score' ),
+				'description' => __( 'Search and read property listings.', 'mkweb-location-score' ),
 			)
 		);
 	}
@@ -58,8 +58,8 @@ final class PropertyAbilities implements HasHooks {
 		wp_register_ability(
 			'nestscore/search-properties',
 			array(
-				'label'               => __( 'Search properties', 'nestscore' ),
-				'description'         => __( 'Finds published property listings by city, type, purpose, maximum price and minimum rooms. Returns price, area, rooms, a 0-100 location score and walking minutes to the nearest school, transport stop, shop, doctor and park.', 'nestscore' ),
+				'label'               => __( 'Search properties', 'mkweb-location-score' ),
+				'description'         => __( 'Finds published property listings by city, type, purpose, maximum price and minimum rooms. Returns price, area, rooms, a 0-100 location score and walking minutes to the nearest school, transport stop, shop, doctor and park.', 'mkweb-location-score' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',

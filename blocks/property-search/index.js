@@ -25,26 +25,26 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Search settings', 'nestscore' ) },
+						{ title: __( 'Search settings', 'mkweb-location-score' ) },
 						el( RangeControl, {
-							label: __( 'Listings per page', 'nestscore' ),
+							label: __( 'Listings per page', 'mkweb-location-score' ),
 							value: attributes.perPage,
 							min: 3,
 							max: 24,
 							onChange: ( value ) => setAttributes( { perPage: value } ),
 						} ),
 						el( SelectControl, {
-							label: __( 'Default purpose', 'nestscore' ),
+							label: __( 'Default purpose', 'mkweb-location-score' ),
 							value: attributes.defaultPurpose,
 							options: [
-								{ value: '', label: __( 'Sale and rent', 'nestscore' ) },
-								{ value: 'sale', label: __( 'For sale', 'nestscore' ) },
-								{ value: 'rent', label: __( 'For rent', 'nestscore' ) },
+								{ value: '', label: __( 'Sale and rent', 'mkweb-location-score' ) },
+								{ value: 'sale', label: __( 'For sale', 'mkweb-location-score' ) },
+								{ value: 'rent', label: __( 'For rent', 'mkweb-location-score' ) },
 							],
 							onChange: ( value ) => setAttributes( { defaultPurpose: value } ),
 						} ),
 						el( ToggleControl, {
-							label: __( 'Show filters', 'nestscore' ),
+							label: __( 'Show filters', 'mkweb-location-score' ),
 							checked: attributes.showFilters,
 							onChange: ( value ) => setAttributes( { showFilters: value } ),
 						} )

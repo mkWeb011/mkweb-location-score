@@ -55,7 +55,7 @@ final readonly class ScoreProfile {
 			$weights[ $amenity->value ] = $amenity->weight();
 		}
 
-		return new self( self::BALANCED, __( 'Everyone', 'nestscore' ), $weights, __( 'A balanced mix of everyday needs.', 'nestscore' ) );
+		return new self( self::BALANCED, __( 'Everyone', 'mkweb-location-score' ), $weights, __( 'A balanced mix of everyday needs.', 'mkweb-location-score' ) );
 	}
 
 	public function weight_for( Amenity $amenity ): int {

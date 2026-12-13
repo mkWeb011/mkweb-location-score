@@ -25,12 +25,12 @@ $nestscore_score = $vars['score'];
 			<span class="nestscore-score__max">/100</span>
 		</div>
 		<div>
-			<h3 class="nestscore-score__title"><?php esc_html_e( 'Location score', 'nestscore' ); ?></h3>
+			<h3 class="nestscore-score__title"><?php esc_html_e( 'Location score', 'mkweb-location-score' ); ?></h3>
 			<p class="nestscore-score__meta">
 				<?php
 				printf(
 					/* translators: 1: grade letter A-E, 2: radius in meters. */
-					esc_html__( 'Grade %1$s · within %2$d m', 'nestscore' ),
+					esc_html__( 'Grade %1$s · within %2$d m', 'mkweb-location-score' ),
 					'<strong data-nestscore-grade>' . esc_html( $nestscore_score->grade() ) . '</strong>',
 					(int) $vars['radius']
 				);
@@ -40,7 +40,7 @@ $nestscore_score = $vars['score'];
 	</header>
 
 	<?php if ( $vars['switcher'] ) : ?>
-		<div class="nestscore-score__profiles" role="group" aria-label="<?php esc_attr_e( 'Score for', 'nestscore' ); ?>" data-nestscore-switcher hidden></div>
+		<div class="nestscore-score__profiles" role="group" aria-label="<?php esc_attr_e( 'Score for', 'mkweb-location-score' ); ?>" data-nestscore-switcher hidden></div>
 	<?php endif; ?>
 
 	<?php if ( $vars['show_details'] ) : ?>
@@ -60,7 +60,7 @@ $nestscore_score = $vars['score'];
 								echo esc_html(
 									sprintf(
 										/* translators: 1: "~" when estimated, 2: minutes on foot. */
-										__( '%1$s%2$d min walk', 'nestscore' ),
+										__( '%1$s%2$d min walk', 'mkweb-location-score' ),
 										$vars['estimated'] ? '~' : '',
 										(int) $nestscore_row['minutes']
 									)
@@ -68,7 +68,7 @@ $nestscore_score = $vars['score'];
 								?>
 							</span>
 						<?php else : ?>
-							<span class="nestscore-score__none"><?php esc_html_e( 'None nearby', 'nestscore' ); ?></span>
+							<span class="nestscore-score__none"><?php esc_html_e( 'None nearby', 'mkweb-location-score' ); ?></span>
 						<?php endif; ?>
 					</span>
 				</li>
@@ -78,8 +78,8 @@ $nestscore_score = $vars['score'];
 			<?php
 			echo esc_html(
 				$vars['estimated']
-					? __( 'Walking times are straight-line estimates. Places: © OpenStreetMap contributors.', 'nestscore' )
-					: __( 'Walking times: openrouteservice.org. Places: © OpenStreetMap contributors.', 'nestscore' )
+					? __( 'Walking times are straight-line estimates. Places: © OpenStreetMap contributors.', 'mkweb-location-score' )
+					: __( 'Walking times: openrouteservice.org. Places: © OpenStreetMap contributors.', 'mkweb-location-score' )
 			);
 			?>
 		</p>

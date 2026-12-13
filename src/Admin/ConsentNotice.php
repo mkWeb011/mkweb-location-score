@@ -46,12 +46,12 @@ final class ConsentNotice implements HasHooks {
 
 		printf(
 			'<div class="notice notice-info"><p><strong>%1$s</strong> %2$s</p><p><a class="button button-primary" href="%3$s">%4$s</a> <a href="%5$s">%6$s</a></p></div>',
-			esc_html__( 'NestScore: location services are off.', 'nestscore' ),
-			esc_html__( 'To calculate location scores, NestScore sends listing addresses and coordinates to OpenStreetMap services (Nominatim, Overpass). Nothing is sent until you switch this on.', 'nestscore' ),
+			esc_html__( 'mkweb Location Score: location services are off.', 'mkweb-location-score' ),
+			esc_html__( 'To calculate location scores, mkweb Location Score sends listing addresses and coordinates to OpenStreetMap services (Nominatim, Overpass). Nothing is sent and no map is shown until you switch this on.', 'mkweb-location-score' ),
 			esc_url( $settings_url ),
-			esc_html__( 'Review and enable', 'nestscore' ),
+			esc_html__( 'Review and enable', 'mkweb-location-score' ),
 			esc_url( $dismiss_url ),
-			esc_html__( 'Dismiss', 'nestscore' )
+			esc_html__( 'Dismiss', 'mkweb-location-score' )
 		);
 	}
 

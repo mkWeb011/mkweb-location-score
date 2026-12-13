@@ -35,21 +35,21 @@
 
 		return el(
 			PluginDocumentSettingPanel,
-			{ name: 'nestscore-details', title: __( 'Listing details', 'nestscore' ), className: 'nestscore-panel' },
+			{ name: 'nestscore-details', title: __( 'Listing details', 'mkweb-location-score' ), className: 'nestscore-panel' },
 			el( SelectControl, {
-				label: __( 'Purpose', 'nestscore' ),
+				label: __( 'Purpose', 'mkweb-location-score' ),
 				value: values.nestscore_purpose || 'sale',
 				options: config.purposes || [],
 				onChange: ( value ) => set( 'nestscore_purpose', value ),
 			} ),
 			el( SelectControl, {
-				label: __( 'Type', 'nestscore' ),
+				label: __( 'Type', 'mkweb-location-score' ),
 				value: values.nestscore_type || 'apartment',
 				options: config.types || [],
 				onChange: ( value ) => set( 'nestscore_type', value ),
 			} ),
 			el( TextControl, {
-				label: __( 'Price (€)', 'nestscore' ),
+				label: __( 'Price (€)', 'mkweb-location-score' ),
 				type: 'number',
 				min: 0,
 				value: values.nestscore_price || '',
@@ -59,7 +59,7 @@
 				'div',
 				{ className: 'nestscore-panel__row' },
 				el( TextControl, {
-					label: __( 'Area (m²)', 'nestscore' ),
+					label: __( 'Area (m²)', 'mkweb-location-score' ),
 					type: 'number',
 					min: 0,
 					step: 0.1,
@@ -67,7 +67,7 @@
 					onChange: ( value ) => set( 'nestscore_area', toFloat( value ) ),
 				} ),
 				el( TextControl, {
-					label: __( 'Rooms', 'nestscore' ),
+					label: __( 'Rooms', 'mkweb-location-score' ),
 					type: 'number',
 					min: 0,
 					step: 0.5,
@@ -75,15 +75,15 @@
 					onChange: ( value ) => set( 'nestscore_rooms', toFloat( value ) ),
 				} ),
 				el( TextControl, {
-					label: __( 'Floor', 'nestscore' ),
+					label: __( 'Floor', 'mkweb-location-score' ),
 					type: 'number',
 					value: values.nestscore_floor ?? '',
 					onChange: ( value ) => set( 'nestscore_floor', toInt( value ) ),
 				} )
 			),
 			el( TextControl, {
-				label: __( 'Street and number', 'nestscore' ),
-				help: __( 'City is set in the "Cities" panel. Location is looked up automatically after saving.', 'nestscore' ),
+				label: __( 'Street and number', 'mkweb-location-score' ),
+				help: __( 'City is set in the "Cities" panel. Location is looked up automatically after saving.', 'mkweb-location-score' ),
 				value: values.nestscore_address || '',
 				onChange: ( value ) => set( 'nestscore_address', value ),
 			} ),
@@ -112,7 +112,7 @@
 				const response = await request();
 				onSuccess( response );
 			} catch ( error ) {
-				setMessage( { status: 'error', text: ( error && error.message ) || __( 'Something went wrong.', 'nestscore' ) } );
+				setMessage( { status: 'error', text: ( error && error.message ) || __( 'Something went wrong.', 'mkweb-location-score' ) } );
 			} finally {
 				setBusy( '' );
 			}
@@ -127,7 +127,7 @@
 						status: 'success',
 						text: sprintf(
 							/* translators: %d: score 0-100 */
-							__( 'Location score: %d/100. Reload the preview to see it.', 'nestscore' ),
+							__( 'Location score: %d/100. Reload the preview to see it.', 'mkweb-location-score' ),
 							response.location_score ? response.location_score.total : 0
 						),
 					} )
@@ -145,7 +145,7 @@
 						.filter( Boolean )
 						.map( ( content ) => createBlock( 'core/paragraph', { content } ) );
 					insertBlocks( paragraphs, 0 );
-					setMessage( { status: 'success', text: __( 'Description inserted at the top. Review it before publishing.', 'nestscore' ) } );
+					setMessage( { status: 'success', text: __( 'Description inserted at the top. Review it before publishing.', 'mkweb-location-score' ) } );
 				}
 			);
 
@@ -153,20 +153,20 @@
 			run(
 				'alt',
 				() => apiFetch( { path: `${ config.restPath }/${ postId }/alt-text`, method: 'POST', data: { language } } ),
-				( response ) => setMessage( { status: 'success', text: sprintf( __( 'Alt text saved: "%s"', 'nestscore' ), response.alt ) } )
+				( response ) => setMessage( { status: 'success', text: sprintf( __( 'Alt text saved: "%s"', 'mkweb-location-score' ), response.alt ) } )
 			);
 
 		return el(
 			PluginDocumentSettingPanel,
-			{ name: 'nestscore-tools', title: __( 'Location & AI', 'nestscore' ), className: 'nestscore-panel' },
+			{ name: 'nestscore-tools', title: __( 'Location & AI', 'mkweb-location-score' ), className: 'nestscore-panel' },
 			isDirty
-				? el( Notice, { status: 'warning', isDismissible: false }, __( 'Save the listing first: tools use the saved data.', 'nestscore' ) )
+				? el( Notice, { status: 'warning', isDismissible: false }, __( 'Save the listing first: tools use the saved data.', 'mkweb-location-score' ) )
 				: null,
 			el(
 				Button,
 				{ variant: 'secondary', onClick: refreshScore, disabled: !! busy || isDirty, className: 'nestscore-panel__button' },
 				busy === 'enrich' ? el( Spinner ) : null,
-				__( 'Refresh location & score', 'nestscore' )
+				__( 'Refresh location & score', 'mkweb-location-score' )
 			),
 			el( 'hr' ),
 			config.aiAvailable
@@ -174,7 +174,7 @@
 						Fragment,
 						null,
 						el( SelectControl, {
-							label: __( 'Language', 'nestscore' ),
+							label: __( 'Language', 'mkweb-location-score' ),
 							value: language,
 							options: config.languages || [],
 							onChange: setLanguage,
@@ -183,20 +183,20 @@
 							Button,
 							{ variant: 'primary', onClick: generateDescription, disabled: !! busy || isDirty, className: 'nestscore-panel__button' },
 							busy === 'ai' ? el( Spinner ) : null,
-							__( 'Generate description with AI', 'nestscore' )
+							__( 'Generate description with AI', 'mkweb-location-score' )
 						),
 						el(
 							Button,
 							{ variant: 'tertiary', onClick: generateAlt, disabled: !! busy, className: 'nestscore-panel__button' },
 							busy === 'alt' ? el( Spinner ) : null,
-							__( 'Alt text for featured image', 'nestscore' )
+							__( 'Alt text for featured image', 'mkweb-location-score' )
 						),
-						el( 'p', { className: 'nestscore-panel__hint' }, sprintf( __( 'Provider: %s', 'nestscore' ), config.aiProvider ) )
+						el( 'p', { className: 'nestscore-panel__hint' }, sprintf( __( 'Provider: %s', 'mkweb-location-score' ), config.aiProvider ) )
 				  )
 				: el(
 						Notice,
 						{ status: 'info', isDismissible: false },
-						__( 'AI is not configured. Connect a provider in Settings › Connectors, or enable demo mode in NestScore › Settings.', 'nestscore' )
+						__( 'AI is not configured. Connect a provider in Settings › Connectors, or enable demo mode in Properties › Settings.', 'mkweb-location-score' )
 				  ),
 			message ? el( Notice, { status: message.status, onRemove: () => setMessage( null ) }, message.text ) : null
 		);

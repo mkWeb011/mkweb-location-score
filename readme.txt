@@ -1,4 +1,4 @@
-=== NestScore ===
+=== mkweb Location Score for Property Listings ===
 Contributors: markosticdev
 Tags: real estate, property, listings, map, location
 Requires at least: 6.5
@@ -12,9 +12,9 @@ Show buyers what is around every listing: a 0–100 location score, the nearest 
 
 == Description ==
 
-Buyers ask the same questions about every flat and house: *How far is the school? Is there a bus stop? A shop? A doctor?* NestScore answers them on the listing page, automatically.
+Buyers ask the same questions about every flat and house: *How far is the school? Is there a bus stop? A shop? A doctor?* mkweb Location Score answers them on the listing page, automatically.
 
-When you save a listing with an address, NestScore:
+When you save a listing with an address, mkweb Location Score:
 
 1. finds it on the map (OpenStreetMap Nominatim),
 2. finds the places around it in ten categories: schools, kindergartens, public transport, shops, pharmacies, doctors and clinics, parks, playgrounds, cafés and restaurants, gyms and sports,
@@ -38,16 +38,16 @@ Everything is shown with three blocks (and shortcodes for page builders):
 
 = Privacy first =
 
-Your site sends nothing to any outside service until you switch **Location services** on in *Properties › Settings*. The only exception is the map block: when you place a map on a page, visitors' browsers load the map background images from the tile server set in the settings (OpenStreetMap by default). See "External services" below for exactly what is sent where.
+Nothing is sent to any outside service, and no map is shown, until you switch **Location services** on in *Properties › Settings*. See "External services" below for exactly what is sent where, when, and the terms and privacy policy of each service.
 
 = Theme listings and more =
 
-NestScore Pro adds location scores to listings of Houzez, RealHomes, WP Residence and Estatik, profiles for different buyers (family, student, senior, commuter), "how far can I walk in 15 minutes" areas, travel time to work, a 3D view with sun and shadows, listing comparison and e-mail alerts. This free plugin is complete on its own and never locks its features.
+mkweb Location Score Pro adds location scores to listings of Houzez, RealHomes, WP Residence and Estatik, profiles for different buyers (family, student, senior, commuter), "how far can I walk in 15 minutes" areas, travel time to work, a 3D view with sun and shadows, listing comparison and e-mail alerts. This free plugin is complete on its own and never locks its features.
 
 == Installation ==
 
 1. Install and activate the plugin.
-2. Go to **Properties › Settings**, read what each service receives and tick **Allow NestScore to use external location services**.
+2. Go to **Properties › Settings**, read what each service receives and tick **Allow mkweb Location Score to use external location services**.
 3. Optional: paste a free openrouteservice.org API key for real walking times.
 4. Add a property with a street and a city and save it. The location score appears after a few seconds (a background job does the work, so saving stays fast).
 5. Add the **Location score** and **Property map** blocks to your listing template, or use `[nestscore_score]` and `[nestscore_map]`.
@@ -60,7 +60,7 @@ No. Maps, places and geocoding use OpenStreetMap data. You can change the map ti
 
 = How accurate are the walking times? =
 
-Without a routing key, NestScore multiplies the straight-line distance by 1.3 (streets are rarely straight) and assumes 4.8 km/h. These times are marked with "~". With an openrouteservice.org key, NestScore uses real footpaths.
+Without a routing key, mkweb Location Score multiplies the straight-line distance by 1.3 (streets are rarely straight) and assumes 4.8 km/h. These times are marked with "~". With an openrouteservice.org key, mkweb Location Score uses real footpaths.
 
 = How is the score calculated? =
 
@@ -72,7 +72,7 @@ Check that location services are on, that the listing has a street and a city, a
 
 = Can I use it with my real estate theme? =
 
-The free plugin works with its own Properties post type. NestScore Pro reads listings of Houzez, RealHomes, WP Residence and Estatik directly.
+The free plugin works with its own Properties post type. mkweb Location Score Pro reads listings of Houzez, RealHomes, WP Residence and Estatik directly.
 
 = Is the location data kept up to date? =
 
@@ -80,34 +80,46 @@ Yes. Scores older than the number of days set in the settings (30 by default) ar
 
 == External services ==
 
-NestScore connects to the services below **only after you enable "Location services" in Properties › Settings**. Results are cached in your database, so each listing is looked up again only when its address changes or its data is older than your refresh setting.
+This plugin uses the external services below **only after the site owner enables "Location services" in Properties › Settings**. While that setting is off, nothing is sent anywhere and maps are not displayed. Results are cached in your database, so each listing is looked up again only when its address changes or its data is older than your refresh setting (30 days by default).
 
 = OpenStreetMap Nominatim (geocoding) =
 
-Finds the map position of a listing's address.
-Sent when a listing is saved or refreshed: the street, city and your country code, plus a User-Agent with your site URL and contact e-mail (required by the service's usage policy).
-Service: https://nominatim.openstreetmap.org – [Usage policy](https://operations.osmfoundation.org/policies/nominatim/), [Privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
+What it is used for: finding the map position (latitude and longitude) of a listing's address.
+What is sent and when: when a listing is saved or refreshed, its street, city and the country code from the settings, plus a User-Agent containing your site URL and the contact e-mail from the settings (the service's usage policy requires a way to contact you).
+Provider: OpenStreetMap Foundation, https://nominatim.openstreetmap.org
+Terms of use: https://osmfoundation.org/wiki/Terms_of_Use and usage policy: https://operations.osmfoundation.org/policies/nominatim/
+Privacy policy: https://osmfoundation.org/wiki/Privacy_Policy
 
 = Overpass API (places nearby) =
 
-Finds schools, stops, shops and other places around a listing.
-Sent when a listing is saved or refreshed: the listing's coordinates and the search radius.
-Service: https://overpass-api.de – [About and usage](https://dev.overpass-api.de/overpass-doc/en/preface/commons.html).
+What it is used for: finding schools, public transport stops, shops, pharmacies, doctors, parks and other places around a listing.
+What is sent and when: when a listing is saved or refreshed, the listing's coordinates and the search radius from the settings, plus the same User-Agent as above.
+Provider: FOSSGIS e.V. (main Overpass API instance), https://overpass-api.de
+Terms of use: https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/
+Privacy policy: https://www.fossgis.de/datenschutzerkl%C3%A4rung
 
 = openrouteservice (walking times, optional) =
 
-Calculates real walking times. Used only if you enter your own API key.
-Sent when a listing is saved or refreshed: the coordinates of the listing and of the nearest places, and your API key.
-Service: https://openrouteservice.org, operated by HeiGIT gGmbH. Its terms of service and privacy policy are shown when you create your key at https://account.heigit.org.
+What it is used for: calculating real walking times along footpaths. Used only if you enter your own API key in the settings; without a key, walking times are estimated on your server and nothing is sent.
+What is sent and when: when a listing is saved or refreshed, the coordinates of the listing and of the nearest places found, and your API key.
+Provider: HeiGIT gGmbH, https://openrouteservice.org
+Terms of service: https://openrouteservice.org/?p=940
+Privacy policy: https://heigit.org/?p=21687
 
-= Map tiles =
+= Map tiles (OpenStreetMap tile server by default) =
 
-Visitors' browsers load the map background images from the tile server set in the settings (by default the OpenStreetMap tile server). The server receives the visitor's IP address and the map area being viewed, like any image request.
-Default service: https://tile.openstreetmap.org – [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/), [Privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
+What it is used for: the background images of the property map. The tile server can be changed in the settings.
+What is sent and when: only while location services are on and a page with a map is viewed, the visitor's browser requests the map images for the area shown. Like any image request, the tile server receives the visitor's IP address and browser User-Agent.
+Provider (default): OpenStreetMap Foundation, https://tile.openstreetmap.org
+Terms of use: https://osmfoundation.org/wiki/Terms_of_Use and tile usage policy: https://operations.osmfoundation.org/policies/tiles/
+Privacy policy: https://osmfoundation.org/wiki/Privacy_Policy
+If you set a different tile server, its own terms and privacy policy apply.
 
-= WordPress AI Client (optional) =
+= AI provider connected to WordPress (optional) =
 
-When an editor clicks "Generate description", the listing's facts (type, size, price, city, features, nearby places) are sent to the AI provider the site owner connected in WordPress. NestScore itself does not contact any AI service.
+What it is used for: writing a listing description or image alt text when an editor clicks "Generate". The plugin does not contact any AI service itself: it uses the WordPress AI Client and the provider the site owner connected in WordPress (Settings › Connectors). Nothing is sent unless an editor clicks the button.
+What is sent and when: on that click, the listing's facts (type, size, price, city, features, nearby places) and, for alt text, the featured image.
+Terms and privacy policy: those of the AI provider you connected (for example Anthropic, OpenAI or Google), shown when you connect it.
 
 == Screenshots ==
 
@@ -122,6 +134,7 @@ When an editor clicks "Generate description", the listing's facts (type, size, p
 * Built-in map engine (no third-party scripts), nearby places layer with legend.
 * Optional real walking times with openrouteservice.
 * Shortcodes `[nestscore_score]` and `[nestscore_map]`.
+* Maps and all external services are off until the site owner opts in.
 * Explicit opt-in for all external services.
 
 == Upgrade Notice ==

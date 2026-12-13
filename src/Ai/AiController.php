@@ -64,7 +64,7 @@ final class AiController implements HasHooks {
 			array(
 				'methods'             => 'POST',
 				'callback'            => $this->alt_text( ... ),
-				'permission_callback' => $this->can_edit( ... ),
+				'permission_callback' => $this->can_edit_image( ... ),
 				'args'                => $args,
 			)
 		);
@@ -76,7 +76,7 @@ final class AiController implements HasHooks {
 		$property = $this->properties->find( $id );
 
 		if ( null === $property ) {
-			return new WP_Error( 'nestscore_not_found', __( 'Property not found.', 'nestscore' ), array( 'status' => 404 ) );
+			return new WP_Error( 'nestscore_not_found', __( 'Property not found.', 'mkweb-location-score' ), array( 'status' => 404 ) );
 		}
 
 		try {
@@ -103,14 +103,14 @@ final class AiController implements HasHooks {
 		$attachment_id = (int) get_post_thumbnail_id( $id );
 
 		if ( null === $property || 0 === $attachment_id ) {
-			return new WP_Error( 'nestscore_no_image', __( 'Set a featured image first.', 'nestscore' ), array( 'status' => 422 ) );
+			return new WP_Error( 'nestscore_no_image', __( 'Set a featured image first.', 'mkweb-location-score' ), array( 'status' => 422 ) );
 		}
 
 		$file = get_attached_file( $attachment_id );
 		$mime = get_post_mime_type( $attachment_id );
 
 		if ( ! is_string( $file ) || ! is_readable( $file ) || ! is_string( $mime ) ) {
-			return new WP_Error( 'nestscore_no_image', __( 'The featured image file is missing.', 'nestscore' ), array( 'status' => 422 ) );
+			return new WP_Error( 'nestscore_no_image', __( 'The featured image file is missing.', 'mkweb-location-score' ), array( 'status' => 422 ) );
 		}
 
 		try {
@@ -132,6 +132,22 @@ final class AiController implements HasHooks {
 
 	public function can_edit( WP_REST_Request $request ): bool {
 		return current_user_can( 'edit_post', (int) $request->get_param( 'id' ) );
+	}
+
+	/**
+	 * Alt text is saved on the featured image (an attachment), which can be shared
+	 * between posts and belong to another user, so the user must be allowed to edit both.
+	 */
+	public function can_edit_image( WP_REST_Request $request ): bool {
+		$id = (int) $request->get_param( 'id' );
+
+		if ( ! current_user_can( 'edit_post', $id ) ) {
+			return false;
+		}
+
+		$attachment_id = (int) get_post_thumbnail_id( $id );
+
+		return 0 === $attachment_id || current_user_can( 'edit_post', $attachment_id );
 	}
 
 	private function error( AiException $error ): WP_Error {

@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 		style="height: <?php echo esc_attr( (string) $vars['height'] ); ?>px"
 		data-nestscore-map="<?php echo esc_attr( $vars['config_json'] ); ?>"
 		role="region"
-		aria-label="<?php echo esc_attr( $vars['has_places'] ? __( 'Map of the listing and places nearby', 'nestscore' ) : __( 'Map of listings', 'nestscore' ) ); ?>"
+		aria-label="<?php echo esc_attr( $vars['has_places'] ? __( 'Map of the listing and places nearby', 'mkweb-location-score' ) : __( 'Map of listings', 'mkweb-location-score' ) ); ?>"
 	>
-		<noscript><?php esc_html_e( 'Enable JavaScript to see the map.', 'nestscore' ); ?></noscript>
+		<noscript><?php esc_html_e( 'Enable JavaScript to see the map.', 'mkweb-location-score' ); ?></noscript>
 	</div>
 </div>

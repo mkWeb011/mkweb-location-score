@@ -66,16 +66,16 @@ enum Amenity: string {
 
 	public function label(): string {
 		return match ( $this ) {
-			self::School       => __( 'Schools', 'nestscore' ),
-			self::Kindergarten => __( 'Kindergartens', 'nestscore' ),
-			self::Transit      => __( 'Public transport', 'nestscore' ),
-			self::Supermarket  => __( 'Shops', 'nestscore' ),
-			self::Pharmacy     => __( 'Pharmacies', 'nestscore' ),
-			self::Healthcare   => __( 'Doctors & clinics', 'nestscore' ),
-			self::Park         => __( 'Parks', 'nestscore' ),
-			self::Playground   => __( 'Playgrounds', 'nestscore' ),
-			self::Food         => __( 'Cafés & restaurants', 'nestscore' ),
-			self::Fitness      => __( 'Gyms & sports', 'nestscore' ),
+			self::School       => __( 'Schools', 'mkweb-location-score' ),
+			self::Kindergarten => __( 'Kindergartens', 'mkweb-location-score' ),
+			self::Transit      => __( 'Public transport', 'mkweb-location-score' ),
+			self::Supermarket  => __( 'Shops', 'mkweb-location-score' ),
+			self::Pharmacy     => __( 'Pharmacies', 'mkweb-location-score' ),
+			self::Healthcare   => __( 'Doctors & clinics', 'mkweb-location-score' ),
+			self::Park         => __( 'Parks', 'mkweb-location-score' ),
+			self::Playground   => __( 'Playgrounds', 'mkweb-location-score' ),
+			self::Food         => __( 'Cafés & restaurants', 'mkweb-location-score' ),
+			self::Fitness      => __( 'Gyms & sports', 'mkweb-location-score' ),
 		};
 	}
 

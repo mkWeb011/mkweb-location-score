@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 final class AiException extends RuntimeException {
 
 	public static function unavailable(): self {
-		return new self( 'No AI provider is configured. Open Settings > Connectors, or switch NestScore to demo mode.' );
+		return new self( 'No AI provider is configured. Open Settings > Connectors, or switch mkweb Location Score to demo mode.' );
 	}
 
 	public static function provider_error( string $message ): self {

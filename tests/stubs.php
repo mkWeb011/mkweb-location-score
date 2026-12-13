@@ -149,3 +149,39 @@ if ( ! function_exists( 'wp_kses_data' ) ) {
 		return wp_kses( $content, array() );
 	}
 }
+
+// Capabilities and featured images, set per test: $GLOBALS['nestscore_test_caps']['edit_post'][12] = true.
+if ( ! function_exists( 'current_user_can' ) ) {
+	function current_user_can( string $capability, mixed ...$args ): bool {
+		$caps = $GLOBALS['nestscore_test_caps'][ $capability ] ?? false;
+
+		if ( is_array( $caps ) ) {
+			return (bool) ( $caps[ (int) ( $args[0] ?? 0 ) ] ?? false );
+		}
+
+		return (bool) $caps;
+	}
+}
+
+if ( ! function_exists( 'get_post_thumbnail_id' ) ) {
+	function get_post_thumbnail_id( int $post_id ): int {
+		return (int) ( $GLOBALS['nestscore_test_thumbnails'][ $post_id ] ?? 0 );
+	}
+}
+
+if ( ! function_exists( 'admin_url' ) ) {
+	function admin_url( string $path = '' ): string {
+		return 'https://example.test/wp-admin/' . $path;
+	}
+}
+
+if ( ! class_exists( 'WP_REST_Request' ) ) {
+	class WP_REST_Request {
+		/** @param array<string, mixed> $params */
+		public function __construct( private array $params = array() ) {}
+
+		public function get_param( string $key ): mixed {
+			return $this->params[ $key ] ?? null;
+		}
+	}
+}

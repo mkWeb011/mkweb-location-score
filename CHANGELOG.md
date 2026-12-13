@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 First public release as **NestScore** (formerly the PropertyPulse learning project).
 
+### WordPress.org review, round 2
+- Renamed to **mkweb Location Score for Property Listings** (slug and text domain `mkweb-location-score`, main file `mkweb-location-score.php`): "NestScore" is used by other products. Code prefixes (`NestScore\`, `nestscore_`, block names, shortcodes, REST namespace) are unchanged, so saved data and NestScore Pro keep working.
+- Maps are not rendered until location services are switched on, so visitors' browsers never contact a tile server without the site owner's opt-in. Administrators see a notice with a link to the settings instead.
+- AI alt text requires permission to edit the featured image as well as the listing.
+- readme: every external service lists what is sent, when, and links to its terms of use and privacy policy.
+
 ### WordPress.org review preparation
 - Every PHP file now stops when loaded outside WordPress (`ABSPATH` check).
 - Pre-rendered HTML (cards, results, block wrappers) is escaped at output with `wp_kses()` / `wp_kses_data()`; new `AllowedHtml` lists the tags and attributes our templates use (`nestscore_allowed_html` filter for add-ons).

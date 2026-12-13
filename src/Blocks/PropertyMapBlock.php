@@ -11,6 +11,8 @@ use NestScore\Domain\PropertyRepository;
 use NestScore\Support\Formatter;
 use NestScore\Support\Settings;
 use NestScore\Support\View;
+use NestScore\Admin\SettingsPage;
+use NestScore\WordPress\PropertyPostType;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -42,6 +44,12 @@ final class PropertyMapBlock implements DynamicBlock {
 	 * @param array<string, mixed> $attributes
 	 */
 	public function render_for( int $post_id, array $attributes = array() ): string {
+		// Map tiles come from an external server and reveal the visitor's IP address to it,
+		// so no map is rendered until the site owner switches location services on.
+		if ( ! $this->settings->external_services ) {
+			return $this->disabled_notice();
+		}
+
 		$height     = max( 220, min( 900, (int) ( $attributes['height'] ?? 380 ) ) );
 		$properties = $this->properties_for( $post_id );
 
@@ -66,14 +74,14 @@ final class PropertyMapBlock implements DynamicBlock {
 			'estimated'   => $estimated,
 			'legend'      => array() === $places ? new \stdClass() : Amenity::legend(),
 			'labels'      => array(
-				'zoomIn'     => __( 'Zoom in', 'nestscore' ),
-				'zoomOut'    => __( 'Zoom out', 'nestscore' ),
-				'close'      => __( 'Close', 'nestscore' ),
-				'scrollHint' => __( 'Use Ctrl + scroll to zoom the map', 'nestscore' ),
+				'zoomIn'     => __( 'Zoom in', 'mkweb-location-score' ),
+				'zoomOut'    => __( 'Zoom out', 'mkweb-location-score' ),
+				'close'      => __( 'Close', 'mkweb-location-score' ),
+				'scrollHint' => __( 'Use Ctrl + scroll to zoom the map', 'mkweb-location-score' ),
 				/* translators: %d: minutes on foot. */
-				'minutes'    => __( '%d min walk', 'nestscore' ),
+				'minutes'    => __( '%d min walk', 'mkweb-location-score' ),
 				/* translators: %d: estimated minutes on foot. */
-				'estimated'  => __( '~%d min walk', 'nestscore' ),
+				'estimated'  => __( '~%d min walk', 'mkweb-location-score' ),
 			),
 		);
 
@@ -90,6 +98,22 @@ final class PropertyMapBlock implements DynamicBlock {
 				'count'              => count( $properties ),
 				'has_places'         => array() !== $places,
 			)
+		);
+	}
+
+	/**
+	 * Visitors see nothing; administrators see why the map is missing and where to turn it on.
+	 */
+	private function disabled_notice(): string {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return '';
+		}
+
+		return sprintf(
+			'<p class="nestscore-notice">%s <a href="%s">%s</a></p>',
+			esc_html__( 'The map is hidden because location services are off.', 'mkweb-location-score' ),
+			esc_url( admin_url( 'edit.php?post_type=' . PropertyPostType::NAME . '&page=' . SettingsPage::PAGE_SLUG ) ),
+			esc_html__( 'Turn them on in the settings.', 'mkweb-location-score' )
 		);
 	}
 

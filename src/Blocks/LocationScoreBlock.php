@@ -55,7 +55,7 @@ final class LocationScoreBlock implements DynamicBlock {
 
 			return sprintf(
 				'<div class="nestscore-score nestscore-score--empty"><p class="nestscore-score__empty">%s</p></div>',
-				esc_html__( 'The location score is not calculated yet. Save the listing with an address, or use "Refresh location & score" in the sidebar.', 'nestscore' )
+				esc_html__( 'The location score is not calculated yet. Save the listing with an address, or use "Refresh location & score" in the sidebar.', 'mkweb-location-score' )
 			);
 		}
 

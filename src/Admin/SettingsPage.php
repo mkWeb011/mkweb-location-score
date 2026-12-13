@@ -39,8 +39,8 @@ final class SettingsPage implements HasHooks {
 	public function add_menu(): void {
 		add_submenu_page(
 			'edit.php?post_type=' . PropertyPostType::NAME,
-			__( 'NestScore settings', 'nestscore' ),
-			__( 'Settings', 'nestscore' ),
+			__( 'Location Score settings', 'mkweb-location-score' ),
+			__( 'Settings', 'mkweb-location-score' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			$this->render( ... )

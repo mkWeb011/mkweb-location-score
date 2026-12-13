@@ -79,7 +79,7 @@ final class BlockRegistrar implements HasHooks {
 			$categories,
 			array(
 				'slug'  => self::CATEGORY,
-				'title' => __( 'NestScore', 'nestscore' ),
+				'title' => __( 'Location Score', 'mkweb-location-score' ),
 				'icon'  => 'building',
 			)
 		);

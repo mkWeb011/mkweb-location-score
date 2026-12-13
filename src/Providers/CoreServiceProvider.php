@@ -48,7 +48,7 @@ final class CoreServiceProvider extends AbstractServiceProvider {
 				$contact  = '' !== $settings->contact_email ? $settings->contact_email : (string) get_option( 'admin_email' );
 
 				// OpenStreetMap services require an identifying User-Agent with contact info.
-				return new WpHttpClient( sprintf( 'NestScore/%s (+%s; %s)', $context->version, home_url(), $contact ) );
+				return new WpHttpClient( sprintf( 'mkweb-location-score/%s (+%s; %s)', $context->version, home_url(), $contact ) );
 			}
 		);
 	}

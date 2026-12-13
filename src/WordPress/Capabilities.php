@@ -42,7 +42,7 @@ final class Capabilities {
 		$agent = get_role( self::AGENT_ROLE )
 			?? add_role(
 				self::AGENT_ROLE,
-				__( 'Real Estate Agent', 'nestscore' ),
+				__( 'Real Estate Agent', 'mkweb-location-score' ),
 				array(
 					'read'         => true,
 					'upload_files' => true,

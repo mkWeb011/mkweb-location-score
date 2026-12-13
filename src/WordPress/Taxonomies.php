@@ -36,9 +36,9 @@ final class Taxonomies implements HasHooks {
 			PropertyPostType::NAME,
 			array(
 				'labels'            => array(
-					'name'          => __( 'Cities', 'nestscore' ),
-					'singular_name' => __( 'City', 'nestscore' ),
-					'add_new_item'  => __( 'Add new city', 'nestscore' ),
+					'name'          => __( 'Cities', 'mkweb-location-score' ),
+					'singular_name' => __( 'City', 'mkweb-location-score' ),
+					'add_new_item'  => __( 'Add new city', 'mkweb-location-score' ),
 				),
 				'hierarchical'      => true,
 				'show_in_rest'      => true,
@@ -53,9 +53,9 @@ final class Taxonomies implements HasHooks {
 			PropertyPostType::NAME,
 			array(
 				'labels'       => array(
-					'name'          => __( 'Features', 'nestscore' ),
-					'singular_name' => __( 'Feature', 'nestscore' ),
-					'add_new_item'  => __( 'Add new feature', 'nestscore' ),
+					'name'          => __( 'Features', 'mkweb-location-score' ),
+					'singular_name' => __( 'Feature', 'mkweb-location-score' ),
+					'add_new_item'  => __( 'Add new feature', 'mkweb-location-score' ),
 				),
 				'hierarchical' => false,
 				'show_in_rest' => true,

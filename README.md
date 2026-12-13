@@ -1,8 +1,8 @@
-# NestScore – Location Score & Maps for Property Listings
+# mkweb Location Score for Property Listings
 
 WordPress plugin for real estate agencies: a **0–100 location score** for every listing, the **nearest schools, transport, shops, doctors and parks with walking times**, and a **map** of them. OpenStreetMap data, no paid map key. Optional AI-written descriptions through the WordPress AI Client.
 
-Free on WordPress.org; **NestScore Pro** (separate add-on) adds buyer profiles, reach maps, travel time to work, 3D sun & shadows, comparison, e-mail alerts, free-text search and adapters for Houzez, RealHomes, WP Residence and Estatik.
+Free on WordPress.org; **mkweb Location Score Pro** (separate add-on) adds buyer profiles, reach maps, travel time to work, 3D sun & shadows, comparison, e-mail alerts, free-text search and adapters for Houzez, RealHomes, WP Residence and Estatik.
 
 ## How it works
 
@@ -25,7 +25,7 @@ render ─▶ ScoreProfiles + LocationScorer ─▶ score per profile (pure func
 |---|---|
 | `nestscore_service_providers` (filter) | add-ons register their ServiceProvider in the same DI container |
 | `nestscore_score_profiles` (filter) | add `ScoreProfile` objects |
-| `nestscore_listing_sources` (filter) | teach NestScore another post type (`ListingSource`, `MetaListingSource`) |
+| `nestscore_listing_sources` (filter) | teach mkweb Location Score another post type (`ListingSource`, `MetaListingSource`) |
 | `nestscore_card_footer` (action) | buttons under listing cards |
 | `nestscore_settings_sections` (action) | extra settings in the same form |
 | `nestscore_booted` (action) | container is ready |

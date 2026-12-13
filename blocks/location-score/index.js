@@ -23,14 +23,14 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Display', 'nestscore' ) },
+						{ title: __( 'Display', 'mkweb-location-score' ) },
 						el( ToggleControl, {
-							label: __( 'Show categories and nearest places', 'nestscore' ),
+							label: __( 'Show categories and nearest places', 'mkweb-location-score' ),
 							checked: attributes.showDetails,
 							onChange: ( value ) => setAttributes( { showDetails: value } ),
 						} ),
 						el( ToggleControl, {
-							label: __( 'Let visitors switch the profile (when several exist)', 'nestscore' ),
+							label: __( 'Let visitors switch the profile (when several exist)', 'mkweb-location-score' ),
 							checked: attributes.allowProfileSwitch,
 							onChange: ( value ) => setAttributes( { allowProfileSwitch: value } ),
 						} )
@@ -44,7 +44,7 @@
 						attributes,
 						urlQueryArgs: context.postId ? { post_id: context.postId } : {},
 						EmptyResponsePlaceholder: () =>
-							el( 'p', { className: 'nestscore-score__empty' }, __( 'The location score appears after the listing has an address and is saved.', 'nestscore' ) ),
+							el( 'p', { className: 'nestscore-score__empty' }, __( 'The location score appears after the listing has an address and is saved.', 'mkweb-location-score' ) ),
 					} )
 				)
 			);

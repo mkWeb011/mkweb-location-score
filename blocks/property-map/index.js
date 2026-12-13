@@ -23,18 +23,18 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Map settings', 'nestscore' ) },
+						{ title: __( 'Map settings', 'mkweb-location-score' ) },
 						el( SelectControl, {
-							label: __( 'Show', 'nestscore' ),
+							label: __( 'Show', 'mkweb-location-score' ),
 							value: attributes.mode,
 							options: [
-								{ value: 'current', label: __( 'This listing', 'nestscore' ) },
-								{ value: 'all', label: __( 'All listings', 'nestscore' ) },
+								{ value: 'current', label: __( 'This listing', 'mkweb-location-score' ) },
+								{ value: 'all', label: __( 'All listings', 'mkweb-location-score' ) },
 							],
 							onChange: ( value ) => setAttributes( { mode: value } ),
 						} ),
 						el( RangeControl, {
-							label: __( 'Height (px)', 'nestscore' ),
+							label: __( 'Height (px)', 'mkweb-location-score' ),
 							value: attributes.height,
 							min: 220,
 							max: 900,
@@ -43,7 +43,7 @@
 						} ),
 						attributes.mode === 'current' &&
 							el( ToggleControl, {
-								label: __( 'Show nearby places (schools, transport, shops…)', 'nestscore' ),
+								label: __( 'Show nearby places (schools, transport, shops…)', 'mkweb-location-score' ),
 								checked: attributes.showNearby,
 								onChange: ( value ) => setAttributes( { showNearby: value } ),
 							} )
@@ -53,11 +53,11 @@
 					Placeholder,
 					{
 						icon: 'location',
-						label: __( 'Property map', 'nestscore' ),
+						label: __( 'Property map', 'mkweb-location-score' ),
 						instructions:
 							attributes.mode === 'all'
-								? __( 'All listings with a location are shown on the published page.', 'nestscore' )
-								: __( 'This listing is shown on the published page once its address is geocoded.', 'nestscore' ),
+								? __( 'All listings with a location are shown on the published page.', 'mkweb-location-score' )
+								: __( 'This listing is shown on the published page once its address is geocoded.', 'mkweb-location-score' ),
 						style: { minHeight: attributes.height + 'px' },
 					}
 				)

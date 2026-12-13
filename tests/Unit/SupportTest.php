@@ -82,7 +82,7 @@ final class SupportTest extends TestCase {
 			->add( PropertyFactory::make( id: 1, title: 'Stan <script>alert(1)</script>' ) )
 			->add( PropertyFactory::make( id: 2, title: 'Drugi stan' ) );
 
-		$context  = new PluginContext( dirname( __DIR__, 2 ) . '/nestscore.php', '1.0.0' );
+		$context  = new PluginContext( dirname( __DIR__, 2 ) . '/mkweb-location-score.php', '1.0.0' );
 		$renderer = new CardRenderer( new View( $context ), new PropertyTransformer( new \NestScore\Geo\ScoreProfiles( new \NestScore\Geo\LocationScorer() ) ) );
 		$html     = $renderer->render_list( $repository->search( new PropertyQuery() ) );
 

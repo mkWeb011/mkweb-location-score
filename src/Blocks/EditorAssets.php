@@ -56,7 +56,7 @@ final class EditorAssets implements HasHooks {
 			'before'
 		);
 
-		wp_set_script_translations( self::HANDLE, 'nestscore' );
+		wp_set_script_translations( self::HANDLE, 'mkweb-location-score' );
 
 		wp_enqueue_style( self::HANDLE, $this->context->url( 'assets/css/editor-panel.css' ), array(), $this->context->version );
 	}

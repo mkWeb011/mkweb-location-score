@@ -21,7 +21,7 @@ $nestscore_score    = $nestscore_property['location_score'];
 		<?php endif; ?>
 		<span class="nestscore-badge nestscore-badge--<?php echo esc_attr( $nestscore_property['purpose']['value'] ); ?>"><?php echo esc_html( $nestscore_property['purpose']['label'] ); ?></span>
 		<?php if ( null !== $nestscore_score ) : ?>
-			<span class="nestscore-card__score nestscore-grade--<?php echo esc_attr( strtolower( $nestscore_score['grade'] ) ); ?>" title="<?php esc_attr_e( 'Location score', 'nestscore' ); ?>">
+			<span class="nestscore-card__score nestscore-grade--<?php echo esc_attr( strtolower( $nestscore_score['grade'] ) ); ?>" title="<?php esc_attr_e( 'Location score', 'mkweb-location-score' ); ?>">
 				<?php echo esc_html( (string) $nestscore_score['total'] ); ?>
 			</span>
 		<?php endif; ?>
@@ -43,7 +43,7 @@ $nestscore_score    = $nestscore_property['location_score'];
 				<li>
 					<?php
 					/* translators: %s: number of rooms, e.g. 2.5 */
-					echo esc_html( sprintf( _n( '%s room', '%s rooms', 1.0 === (float) $nestscore_property['rooms'] ? 1 : 2, 'nestscore' ), $nestscore_property['rooms_formatted'] ) );
+					echo esc_html( sprintf( _n( '%s room', '%s rooms', 1.0 === (float) $nestscore_property['rooms'] ? 1 : 2, 'mkweb-location-score' ), $nestscore_property['rooms_formatted'] ) );
 					?>
 				</li>
 			<?php endif; ?>

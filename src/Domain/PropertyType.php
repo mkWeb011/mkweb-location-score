@@ -16,11 +16,11 @@ enum PropertyType: string {
 
 	public function label(): string {
 		return match ( $this ) {
-			self::Apartment => __( 'Apartment', 'nestscore' ),
-			self::House     => __( 'House', 'nestscore' ),
-			self::Office    => __( 'Office', 'nestscore' ),
-			self::Retail    => __( 'Retail space', 'nestscore' ),
-			self::Land      => __( 'Land', 'nestscore' ),
+			self::Apartment => __( 'Apartment', 'mkweb-location-score' ),
+			self::House     => __( 'House', 'mkweb-location-score' ),
+			self::Office    => __( 'Office', 'mkweb-location-score' ),
+			self::Retail    => __( 'Retail space', 'mkweb-location-score' ),
+			self::Land      => __( 'Land', 'mkweb-location-score' ),
 		};
 	}
 

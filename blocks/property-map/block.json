@@ -8,7 +8,7 @@
 	"icon": "location",
 	"description": "Map of the current listing with schools, transport, shops and parks around it, or of all listings.",
 	"keywords": [ "map", "nearby", "openstreetmap" ],
-	"textdomain": "nestscore",
+	"textdomain": "mkweb-location-score",
 	"usesContext": [ "postId" ],
 	"attributes": {
 		"mode": {

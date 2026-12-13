@@ -5,7 +5,7 @@ parameters:
     level: 6
     paths:
         - src
-        - nestscore.php
+        - mkweb-location-score.php
     scanDirectories:
         - templates
     ignoreErrors:

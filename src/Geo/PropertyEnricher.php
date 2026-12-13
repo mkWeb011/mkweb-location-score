@@ -32,13 +32,13 @@ final class PropertyEnricher {
 	public function enrich( int $property_id, bool $force_geocode = false ): EnrichmentResult {
 		// Privacy + WordPress.org guideline 7: no data leaves the site until the owner agreed.
 		if ( ! $this->settings->external_services ) {
-			return EnrichmentResult::failed( $property_id, __( 'Location services are off. Enable them in NestScore › Settings first.', 'nestscore' ) );
+			return EnrichmentResult::failed( $property_id, __( 'Location services are off. Enable them in Properties › Settings first.', 'mkweb-location-score' ) );
 		}
 
 		$property = $this->properties->find( $property_id );
 
 		if ( null === $property ) {
-			return EnrichmentResult::failed( $property_id, __( 'Property not found.', 'nestscore' ) );
+			return EnrichmentResult::failed( $property_id, __( 'Property not found.', 'mkweb-location-score' ) );
 		}
 
 		try {
@@ -48,7 +48,7 @@ final class PropertyEnricher {
 				$address = $property->full_address();
 
 				if ( '' === $address ) {
-					return EnrichmentResult::failed( $property_id, __( 'Add an address and a city first.', 'nestscore' ) );
+					return EnrichmentResult::failed( $property_id, __( 'Add an address and a city first.', 'mkweb-location-score' ) );
 				}
 
 				// Only call the geocoder when something actually changed.
@@ -59,7 +59,7 @@ final class PropertyEnricher {
 						return EnrichmentResult::failed(
 							$property_id,
 							/* translators: %s: the address that was searched. */
-							sprintf( __( 'Address "%s" was not found on the map.', 'nestscore' ), $address )
+							sprintf( __( 'Address "%s" was not found on the map.', 'mkweb-location-score' ), $address )
 						);
 					}
 
@@ -68,7 +68,7 @@ final class PropertyEnricher {
 			}
 
 			if ( null === $coordinates ) {
-				return EnrichmentResult::failed( $property_id, __( 'This listing has no map position yet.', 'nestscore' ) );
+				return EnrichmentResult::failed( $property_id, __( 'This listing has no map position yet.', 'mkweb-location-score' ) );
 			}
 
 			$radius = $this->settings->search_radius;

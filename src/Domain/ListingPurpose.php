@@ -13,8 +13,8 @@ enum ListingPurpose: string {
 
 	public function label(): string {
 		return match ( $this ) {
-			self::Sale => __( 'For sale', 'nestscore' ),
-			self::Rent => __( 'For rent', 'nestscore' ),
+			self::Sale => __( 'For sale', 'mkweb-location-score' ),
+			self::Rent => __( 'For rent', 'mkweb-location-score' ),
 		};
 	}
 

@@ -30,6 +30,6 @@ final class ErrorLogLogger implements Logger {
 		$suffix = array() === $context ? '' : ' ' . (string) wp_json_encode( $context );
 
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional debug logging.
-		error_log( sprintf( '[NestScore] %s: %s%s', $level, $message, $suffix ) );
+		error_log( sprintf( '[mkweb Location Score] %s: %s%s', $level, $message, $suffix ) );
 	}
 }

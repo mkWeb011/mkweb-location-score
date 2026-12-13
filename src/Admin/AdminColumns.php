@@ -44,9 +44,9 @@ final class AdminColumns implements HasHooks {
 		$date    = $columns['date'] ?? null;
 		unset( $columns['date'] );
 
-		$columns['nestscore_price'] = __( 'Price', 'nestscore' );
-		$columns['nestscore_area']  = __( 'Area', 'nestscore' );
-		$columns['nestscore_score'] = __( 'Score', 'nestscore' );
+		$columns['nestscore_price'] = __( 'Price', 'mkweb-location-score' );
+		$columns['nestscore_area']  = __( 'Area', 'mkweb-location-score' );
+		$columns['nestscore_score'] = __( 'Score', 'mkweb-location-score' );
 
 		if ( null !== $date ) {
 			$columns['date'] = $date; // Keep "Date" as the last column.

@@ -1,5 +1,5 @@
 {
-	"name": "tvojnick/nestscore",
+	"name": "mkweb/location-score",
 	"description": "Real estate listings for WordPress with OpenStreetMap neighborhood scores and AI-written descriptions.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
